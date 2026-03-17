@@ -1,0 +1,57 @@
+﻿@model Mvc.Models.ViewModel.StudentFormViewModel
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm" style="max-width:500px;">
+    <div class="card-header bg-dark text-white fw-bold">
+        <i class="bi bi-person-plus-fill me-2"></i>New Student
+    </div>
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label asp-for="Student.Name" class="form-label fw-semibold"></label>
+                <input asp-for="Student.Name" class="form-control" placeholder="Abdallah Rabea" />
+                <span asp-validation-for="Student.Name" class="text-danger small"></span>
+            </div>
+
+
+
+
+
+            <div class="mb-3">
+                <label asp-for="Student.DepartmentId" class="form-label fw-semibold">Department</label>
+                <select name="Student.DepartmentId" class="form-select">
+                    <option value="">— Select a Department —</option>
+                    @foreach (var dept in Model.Departments)
+                    {
+                        <option value="@dept.Id">@dept.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Student.DepartmentId" class="text-danger small"></span>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-dark">
+                    <i class="bi bi-check-lg me-1"></i>Create
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
